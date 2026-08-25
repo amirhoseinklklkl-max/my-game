@@ -16,6 +16,7 @@ jobs:
       - run: cordova create app com.mygame.app MyGame
       - run: rm -rf app/www/*
       - run: find . -maxdepth 1 -mindepth 1 ! -name 'app' ! -name '.github' ! -name 'config.xml' ! -name '.git' -exec cp -r {} app/www/ \;
+      - run: cd app && cordova plugin add cordova-plugin-whitelist
       - run: cd app && cordova platform add android
       - run: cd app && cordova build android
       - uses: actions/upload-artifact@v4
